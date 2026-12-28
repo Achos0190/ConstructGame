@@ -24,6 +24,10 @@ a,button{display:block;width:100%;min-height:54px;margin:0 0 12px;padding:13px;b
 a{background:#ffb13d;border-color:#ffb13d;color:#1b1206;font-size:20px}
 :focus-visible{outline:3px solid #ffb13d;outline-offset:3px}
 small{color:#c9b68c;font-size:15px}
+.plain{display:inline;padding:0;font-weight:500;border:0;background:none;color:#c9b68c;font-size:15px;text-decoration:underline}
+#get{margin-top:34px}
+nav{display:flex;gap:8px;margin-bottom:10px}
+nav a{min-height:46px;margin:0;padding:9px 4px;background:none;border-color:#f4e7c855;color:inherit;font-size:16px;font-weight:500}
 [hidden]{display:none}
 </style>
 </head>
@@ -31,12 +35,16 @@ small{color:#c9b68c;font-size:15px}
 <main>
 <svg viewBox="12 5 24 38" aria-hidden="true"><path fill="#ffb13d" d="M24 7l10 14-10 20-10-20z"/><path fill="#ffd795" d="M24 7v34L14 21z"/></svg>
 <h1>Construct</h1>
-<p id="say">There is no invitation in this link. Ask your friend to send it again.</p>
+<p id="say">You were sent here by an invitation? Then a part of the link is missing. Ask your friend to send it again.</p>
 <div id="on" hidden>
 <a id="open">Open the game</a>
 <button id="copy">Copy the invitation</button>
-<small role="status" id="how">Nothing happens? The game is not on this device yet, or this is a computer. Copy the invitation, open Construct, press the i and then Paste.</small>
+<small role="status" id="how">Nothing happens? The game is not on this device yet. On a computer: copy the invitation, open Construct, press the i and then Paste.</small>
 </div>
+<section id="get">
+<nav><a aria-disabled="true" style="opacity:.45;cursor:default">Android</a><a aria-disabled="true" style="opacity:.45;cursor:default">Windows</a><a aria-disabled="true" style="opacity:.45;cursor:default">Browser</a></nav>
+<small>Version 0.36, coming soon · <a class="plain" href="licences.html">Credits</a></small>
+</section>
 </main>
 <script>
 const $ = id => document.getElementById(id), show = () => {
