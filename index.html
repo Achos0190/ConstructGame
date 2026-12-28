@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Construct</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- Nothing goes out: no other sites, no counting. The invitation stands behind the # and browsers do not send that part. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';font-src 'self';img-src data:;base-uri 'none';form-action 'none'">
+<meta property="og:title" content="Construct">
+<meta property="og:description" content="You are invited to a game.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2317120c' d='M0 0h48v48H0z'/%3E%3Cpath fill='%23ffb13d' d='M24 7l10 14-10 20-10-20z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px 22px;background:radial-gradient(circle at 50% 30%,#3a2811,#17120c 62%);color:#f4e7c8;font:500 17px/1.5 system-ui,sans-serif;text-align:center}
+main{width:min(400px,100%)}
+svg{width:84px;filter:drop-shadow(0 0 22px #ffb13d99)}
+h1{font:400 clamp(44px,14vw,64px)/1.05 Marcellus,Georgia,serif;margin:14px 0 8px}
+p{margin:0 0 22px}
+a,button{display:block;width:100%;min-height:54px;margin:0 0 12px;padding:13px;border:1px solid #f4e7c888;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+a{background:#ffb13d;border-color:#ffb13d;color:#1b1206;font-size:20px}
+:focus-visible{outline:3px solid #ffb13d;outline-offset:3px}
+small{color:#c9b68c;font-size:15px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="12 5 24 38" aria-hidden="true"><path fill="#ffb13d" d="M24 7l10 14-10 20-10-20z"/><path fill="#ffd795" d="M24 7v34L14 21z"/></svg>
+<h1>Construct</h1>
+<p id="say">There is no invitation in this link. Ask your friend to send it again.</p>
+<div id="on" hidden>
+<a id="open">Open the game</a>
+<button id="copy">Copy the invitation</button>
+<small role="status" id="how">Nothing happens? The game is not on this device yet, or this is a computer. Copy the invitation, open Construct, press the i and then Paste.</small>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id), show = () => {
+  const code = /^#([a-z0-9]{52})$/.exec(location.hash)?.[1];
+  $('on').hidden = !code;
+  if (!code) return;
+  $('say').textContent = 'You are invited to a game.';
+  $('open').href = 'construct:' + code;
+  $('copy').onclick = () => navigator.clipboard.writeText('construct:' + code).then(() => { $('how').textContent = 'Copied. Open Construct, press the i and then Paste.' }, () => { $('how').textContent = 'Copying is not allowed here. Copy the link in the message instead.' });
+};
+show(); addEventListener('hashchange', show);
+</script>
+</body>
+</html>
